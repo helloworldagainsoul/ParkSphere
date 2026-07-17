@@ -1,0 +1,222 @@
+﻿@model NationalParkWebApp_JGD.Models.ViewModels.IndexVM
+
+<link rel="stylesheet" href="~/css/nationalpark.css" />
+
+<div class="container mb-4">
+    <input type="text"
+           id="parkSearch"
+           class="form-control"
+           placeholder="Search National Park, State ..." />
+</div>
+
+@foreach (var nationalPark in Model.NationalParkList)
+{
+    <div class="container backgroundWhite pb-4 mb-4">
+
+        <div class="card park-card search-card">
+
+            <!-- CARD HEADER -->
+            <div class="card-header park-header row container">
+
+                <div class="col-12 col-md-6">
+                    <h1 class="park-title">@nationalPark.Name</h1>
+                </div>
+
+                <div class="col-12 col-md-6 text-md-right">
+                    <h1 class="park-title">
+                        State : @nationalPark.State
+                    </h1>
+                </div>
+
+            </div>
+
+            <!-- CARD BODY -->
+            <div class="card-body">
+
+                <div class="container rounded p-2">
+
+                    <div class="row">
+
+                        <!-- LEFT SIDE -->
+                        <div class="col-12 col-lg-8">
+
+                            <div class="row">
+
+                                <!-- ESTABLISHED -->
+                                <div class="col-12">
+                                    <h3 class="established-text">
+                                        Established: @nationalPark.Established.Year
+                                    </h3>
+                                </div>
+
+                                <!-- TABLE -->
+                                <div class="col-12 mt-3">
+
+                                    <table class="table table-striped trail-table data-table"
+                                           style="border:1px solid #808080">
+
+                                        <thead>
+
+                                            <tr class="table-secondary">
+                                                <th>Trail</th>
+                                                <th>Distance</th>
+                                                <th>Elevation Gain</th>
+                                                <th>Difficulty</th>
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody>
+
+                                            @{
+                                                var trails = Model.TrailList
+                                                .Where(t => t.NationalParkId == nationalPark.Id);
+                                            }
+
+                                            @foreach (var trail in trails)
+                                            {
+                                                <tr>
+
+                                                    <td>@trail.Name</td>
+
+                                                    <td>@trail.Distance</td>
+
+                                                    <td>@trail.Elevation</td>
+
+                                                    <td>@trail.Difficulty</td>
+
+                                                </tr>
+                                            }
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="col-12 col-lg-4 text-center">
+
+                            <!-- IMAGE -->
+                            @if (!string.IsNullOrEmpty(nationalPark.Picture))
+                            {
+                                <img src="data:image/jpeg;base64,@nationalPark.Picture"
+                                     class="park-image img-fluid rounded" />
+                            }
+                            else if (!string.IsNullOrEmpty(nationalPark.PictureUrl))
+                            {
+                                <img src="@nationalPark.PictureUrl"
+                                     class="park-image img-fluid rounded" />
+                            }
+
+                            <!-- BOOK BUTTON -->
+                            <div class="text-center mt-3">
+
+                                <a asp-controller="Booking"
+                                   asp-action="Create"
+                                   asp-route-nationalParkId="@nationalPark.Id"
+                                   class="btn btn-success visit-btn">
+
+                                    🌿 Book A Visit
+
+                                </a>
+
+                            </div>
+
+                            <!-- VISITOR TIPS CARD -->
+                            <div class="weather-widget mt-4 p-3 rounded shadow">
+
+                                <h5>🌿 Visitor Tips</h5>
+
+                                @if (nationalPark.Name.Contains("Jim Corbett"))
+                                {
+                                    <p>
+                                        🐅 Early morning jeep safaris offer the best chance to spot tigers, elephants, and deer.
+                                    </p>
+                                }
+
+                                @if (nationalPark.Name.Contains("Periyar"))
+                                {
+                                    <p>
+                                        🧴 Carry sunscreen & water bottles for daytime safari.
+                                    </p>
+                                }
+
+                                @if (nationalPark.Name.Contains("Kaziranga"))
+                                {
+                                    <p>
+                                        🦏 Best time for rhino spotting is early morning.
+                                    </p>
+                                }
+
+                                @if (nationalPark.Name.Contains("Mount Harriet"))
+                                {
+                                    <p>
+                                        🌿 Wear trekking shoes and carry water for forest trails.
+                                    </p>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="chatbot-box">
+
+        <h5>🤖 ParkPal AI</h5>
+
+        <input type="text"
+               class="form-control"
+               placeholder="Ask something..." />
+
+        <button class="btn btn-success mt-2">
+            Send
+        </button>
+
+    </div>
+}
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            // SEARCH FUNCTION
+            $("#parkSearch").on("keyup", function () {
+
+                var value = $(this).val().toLowerCase();
+
+                $(".search-card").filter(function () {
+
+                    $(this).toggle(
+                        $(this).text().toLowerCase().indexOf(value) > -1
+                    );
+
+                });
+
+            });
+
+            // DATATABLE
+            $(".data-table").DataTable();
+
+        });
+
+    </script>
+
+}

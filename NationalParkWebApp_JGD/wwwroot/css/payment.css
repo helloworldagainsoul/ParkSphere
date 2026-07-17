@@ -1,0 +1,40 @@
+﻿body {
+    overflow-x: hidden;
+    background: linear-gradient( -45deg, #050505, #101010, #0b1f16, #07120d);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.payment-card {
+    animation: floatingCard 3s ease-in-out infinite;
+}
+
+@keyframes floatingCard {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}

@@ -1,0 +1,6 @@
+@NationalParkAPIjgd_HostAddress = http://localhost:5197
+
+GET {{NationalParkAPIjgd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

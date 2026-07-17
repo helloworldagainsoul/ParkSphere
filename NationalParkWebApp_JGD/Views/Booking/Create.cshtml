@@ -1,0 +1,404 @@
+﻿@model NationalParkWebApp_JGD.Models.BookingF
+
+@{
+    ViewData["Title"] = "Book Your Visit";
+}
+
+<link rel="stylesheet" href="~/css/booking.css" />
+<div class="leaves">
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>     <span>🍂</span>
+    <span>🍃</span>    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍃</span>
+    <span>🍂</span>          <span>🍂</span>
+    <span>🍃</span>          <span>🍂</span>
+    <span>🍂</span> 
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>
+</div>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-lg border-0 rounded-4 booking-card">
+
+                <div class="card-body p-5">
+
+                    <div class="booking-title-box">
+                        <h1>🌿 Book Your Visit</h1>
+                    </div>
+
+                    <form method="post">
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Visitor Name
+                            </label>
+
+                            <input asp-for="VisitorName"
+                                   class="form-control"
+                                   placeholder="Enter your name" /> 
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Phone Number
+                            </label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   placeholder="Enter phone number" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Email Address
+                            </label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Enter email" />
+/@*adding email verify button in form*@
+                            <button type="button"
+                                    id="verifyBtn"
+                                    class="btn btn-warning mt-2"> 
+                               
+
+                                Verify Email
+                            </button>
+
+                            <div id="otpSection"
+                                 style="display:none;">
+
+                                <input type="text"
+                                       id="otpInput"
+                                       class="form-control mt-2"
+                                       placeholder="Enter OTP" />
+
+                                <button type="button"
+                                        id="otpBtn"
+                                        class="btn btn-success mt-2">
+
+                                    Verify OTP
+                                </button>
+
+                            </div>
+
+                            <span id="verifyMessage"
+                                  class="text-success fw-bold">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Booking Date
+                            </label>
+
+                            <input asp-for="BookingDate"
+                                   type="date"
+                                   class="form-control" />
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    Adults (₹100)
+                                </label>
+
+                                <input asp-for="Adults"
+                                       id="adults"
+                                       class="form-control"
+                                       value="1"
+                                       min="1" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    Children (₹50)
+                                </label>
+
+                                <input asp-for="Children"
+                                       id="children"
+                                       class="form-control"
+                                       value="0"
+                                       min="0" />
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">
+                                Time Slot
+                            </label>
+
+                            <select asp-for="TimeSlot"
+                                    class="form-control">
+
+                                <option value="">
+                                    Select Time Slot
+                                </option>
+
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>01:00 PM</option>
+                                <option>02:00 PM</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">
+                                Special Request
+                            </label>
+
+                            <textarea asp-for="SpecialRequest"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Any request?">
+                            </textarea>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+                                Total Amount
+                            </label>
+
+                            <input asp-for="TotalAmount"
+                                   id="totalAmount"
+                                   class="form-control bg-light fw-bold text-success"
+                                   readonly />
+
+                        </div>
+
+                        <input asp-for="TotalPersons"
+                               type="hidden"
+                               id="totalPersons" />
+
+                        <input asp-for="IsEmailVerified"
+                               type="hidden"
+                               id="isEmailVerified"
+                               value="false" />
+
+                        <input asp-for="NationalParkId"
+                               type="hidden" />
+
+                        <input asp-for="PaymentMethod"
+                               type="hidden"
+                               value="Pending" />
+
+                        <button type="submit"
+                                class="btn btn-success confirm-btn w-100">
+
+                            ✅ Confirm Booking
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script>
+
+        // TOTAL AMOUNT
+        function calculateTotal()
+        {
+            let adults =
+                parseInt(
+                    document
+                    .getElementById(
+                        "adults")
+                    .value) || 0;
+
+            let children =
+                parseInt(
+                    document
+                    .getElementById(
+                        "children")
+                    .value) || 0;
+
+            let total =
+                (adults * 100) +
+                (children * 50);
+
+            document
+                .getElementById(
+                    "totalAmount")
+                .value =
+                total;
+
+            document
+                .getElementById(
+                    "totalPersons")
+                .value =
+                adults + children;
+        }
+
+        document
+            .getElementById(
+                "adults")
+            .addEventListener(
+                "input",
+                calculateTotal);
+
+        document
+            .getElementById(
+                "children")
+            .addEventListener(
+                "input",
+                calculateTotal);
+
+        calculateTotal();
+
+
+        // SEND OTP
+        document
+            .getElementById(
+                "verifyBtn")
+            .onclick = async function ()
+        {
+            let email =
+                document
+                .getElementById(
+                    "Email")
+                .value;
+
+            let response =
+                await fetch(
+                    "/Booking/SendOTP",
+                    {
+                        method: "POST",
+                        headers:
+                        {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+                        body:
+                            "email=" + email
+                    });
+
+            let result =
+                await response.json();
+        if (result.success)
+        {
+            document
+                .getElementById(
+                    "verifyMessage")
+                .innerHTML =
+                "✅ Email Verified";
+
+            document
+                .getElementById(
+                    "isEmailVerified")
+                .value =
+                "true";
+
+            document
+                .getElementById(
+                    "verifyBtn")
+                .innerHTML =
+                "Verified ✅";
+
+            document
+                .getElementById(
+                    "verifyBtn")
+                .disabled =
+                true;
+
+            document
+                .getElementById(
+                    "otpBtn")
+                .disabled =
+                true;
+
+            document
+                .getElementById(
+                    "otpInput")
+                .disabled =
+                true;
+        }
+        };
+
+
+        // VERIFY OTP
+        document
+            .getElementById(
+                "otpBtn")
+            .onclick = async function ()
+        {
+            let otp =
+                document
+                .getElementById(
+                    "otpInput")
+                .value;
+
+            let response =
+                await fetch(
+                    "/Booking/VerifyOTP",
+                    {
+                        method: "POST",
+                        headers:
+                        {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+                        body:
+                            "otp=" + otp
+                    });
+
+            let result =
+                await response.json();
+
+                  if (result.success)
+        {
+            document
+            .getElementById(
+                "verifyMessage")
+            .innerHTML =
+                "✅ Email Verified";
+
+            document
+                .getElementById(
+                    "isEmailVerified")
+                .value = "true";
+        }
+            else
+            {
+                alert(
+                    "Wrong OTP");
+            }
+        };
+
+    </script>
+}

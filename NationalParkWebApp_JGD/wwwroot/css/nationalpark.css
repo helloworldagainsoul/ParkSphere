@@ -1,0 +1,202 @@
+﻿
+    /* PARK CARD */
+
+    .park-card {
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        background: white;
+        transition: 0.3s ease;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+        .park-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+    /* HEADER */
+
+.park-header {
+    background: linear-gradient( 90deg, #102a24, #1d4d40, #236b57 );
+    color: #e8ffe8;
+    padding: 22px;
+    border-radius: 14px;
+    border: 2px solid rgba(57,255,20,0.45);
+    box-shadow: 0 0 8px rgba(57,255,20,0.35), 0 0 18px rgba(57,255,20,0.18), inset 0 0 8px rgba(255,255,255,0.04);
+    transition: 0.3s ease;
+}
+    
+    /* TITLE */
+
+.park-title {
+    color: #eaffea;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(57,255,20,0.35);
+}
+    /* STATE */
+
+.park-state {
+    color: #d8ffd8;
+    font-weight: 600;
+    text-shadow: 0 0 6px rgba(57,255,20,0.25);
+}
+    /* ESTABLISHED TEXT */
+
+    .established-text {
+        color: #6c757d;
+        font-weight: 600;
+    }
+    /* TABLE */
+
+    .trail-table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .trail-table thead {
+            background-color: #dcefe2;
+            color: #1f4037;
+        }
+    /* IMAGE */
+
+    .park-image {
+        border-radius: 12px;
+        object-fit: cover;
+        height: 220px;
+        width: 100%;
+    }
+    /* BUTTON */
+.book-visit-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #0f0f0f;
+    color: #8cffb5;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 18px;
+    border: 2px solid #38ef7d;
+    box-shadow: 0 0 12px rgba(56,239,125,0.7), 0 0 24px rgba(56,239,125,0.35);
+    transition: 0.3s ease;
+    margin-left: 180px;
+}
+
+
+
+
+.fact-slider {
+    display: inline-block;
+    padding: 14px 28px;
+    margin-top: 18px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #d4fc79, #96e6a1);
+    color: #14532d;
+    font-weight: 700;
+    border-radius: 50px;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15), 0 0 20px rgba(144,238,144,0.6);
+    animation: floatFact 2s infinite ease-in-out alternate;
+}
+
+    .fact-slider::before,
+    .fact-slider::after {
+        content: "";
+        position: absolute;
+        background: #b8f28d;
+        border-radius: 50%;
+    }
+
+    .fact-slider::before {
+        width: 22px;
+        height: 22px;
+        top: -8px;
+        left: 25px;
+    }
+
+    .fact-slider::after {
+        width: 16px;
+        height: 16px;
+        bottom: -5px;
+        right: 35px;
+    }
+
+    .fact-slider:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.2), 0 0 20px rgba(144,238,144,0.8);
+    }
+
+@keyframes floatFact {
+
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}
+
+.weather-widget {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #14532d, #38ef7d);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 90px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+    animation: floatCard 2s infinite alternate;
+}
+
+    .weather-widget:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 28px rgba(0,0,0,0.22), 0 0 24px rgba(56,239,125,0.7);
+    }
+
+    .weather-widget h5 {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .weather-widget p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .weather-widget::before {
+        content: "🌸";
+        position: absolute;
+        top: 10px;
+        right: 18px;
+        font-size: 30px;
+        opacity: 0.7;
+        animation: flowerFloat 2s infinite alternate;
+    }
+
+
+
+@keyframes flowerFloat {
+
+    from {
+        transform: rotate(0deg) translateY(0px);
+    }
+
+    to {
+        transform: rotate(8deg) translateY(-4px);
+    }
+
+    .chatbot-box {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 300px;
+        background: white;
+        padding: 15px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        z-index: 999;
+    }

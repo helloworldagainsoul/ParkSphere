@@ -1,0 +1,262 @@
+﻿@model IEnumerable<NationalParkWebApp_JGD.Models.BookingF>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    var thisMonthBookings = Model.Count(x =>
+        x.BookingDate.Month == DateTime.Now.Month &&
+        x.BookingDate.Year == DateTime.Now.Year);
+
+    var totalRevenue = Model
+        .Where(x => x.BookingStatus != "Cancelled")
+        .Sum(x => x.TotalAmount);
+
+    var cancelledBookings = Model.Count(x =>
+        x.BookingStatus == "Cancelled");
+
+    var pendingBookings = Model.Count(x =>
+        x.BookingStatus == "Pending");
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        color: white;
+    }
+
+    .dashboard-title {
+        color: #7CFC00;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        text-shadow: 0px 0px 10px #7CFC00;
+    }
+
+    .dashboard-card {
+        background: rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .table {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+        .table thead {
+            background-color: #14532d;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(124,252,0,0.15);
+            transition: 0.3s;
+        }
+
+    .status-success {
+        color: #22c55e;
+        font-weight: bold;
+    }
+
+    .status-pending {
+        color: #facc15;
+        font-weight: bold;
+    }
+
+    .payment-success {
+        color: #00ff99;
+        font-weight: bold;
+    }
+
+    .card {
+        transition: 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .btn {
+        transition: 0.3s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>
+
+<div class="container mt-5">
+
+    <h1 class="dashboard-title">
+        🌲 National Park Admin Dashboard
+    </h1>
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow p-3 rounded-4">
+
+                <h5>📅 This Monthbookings </h5>
+
+                <h2>
+                    @thisMonthBookings
+                </h2>
+
+                <small>Bookings</small>
+
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow p-3 rounded-4">
+
+                <h5>💰 Revenue</h5>
+
+                <h2>
+                  @thisMonthBookings
+                </h2>
+
+                <small>Total Revenue</small>
+
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-danger text-white shadow p-3 rounded-4">
+
+                <h5>❌ Cancelled</h5>
+
+                <h2>
+                    @totalRevenue
+                </h2>
+
+                <small>Cancelled Bookings</small>
+
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark shadow p-3 rounded-4">
+
+                <h5>⏳ Pending</h5>
+
+                <h2>
+                    @pendingBookings
+                </h2>
+
+                <small>Pending Bookings</small>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="dashboard-card">
+
+        <table class="table table-dark table-bordered text-center align-middle">
+
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>DB ID</th>
+                    <th>Visitor Name</th>
+                    <th>Email</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.UniqueBookingId</td>
+                        <td>@item.BookingId</td>
+
+                        <td>@item.VisitorName</td>
+
+                        <td>@item.Email</td>
+
+                        <td>₹@item.TotalAmount</td>
+
+                        <td>
+
+                            @if (item.PaymentStatus == "Paid")
+                            {
+                                <span class="text-success fw-bold">
+                                    Paid
+                                </span>
+                            }
+                            else if (item.PaymentStatus == "Refunded")
+                            {
+                                <span class="text-danger fw-bold">
+                                    Refunded
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-warning fw-bold">
+                                    Pending
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            @if (item.BookingStatus == "Confirmed")
+                            {
+                                <span class="text-success fw-bold">
+                                    Confirmed
+                                </span>
+                            }
+                            else if (item.BookingStatus == "Cancelled")
+                            {
+                                <span class="text-danger fw-bold">
+                                    Cancelled
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-warning fw-bold">
+                                    Pending
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Admin"
+                               asp-action="ViewBooking"
+                               asp-route-id="@item.BookingId"
+                               class="btn btn-info btn-sm">
+                                View
+                            </a>
+
+                            <a asp-controller="Admin"
+                               asp-action="CancelBooking"
+                               asp-route-id="@item.BookingId"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure to cancel booking?')">
+
+                                Cancel
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

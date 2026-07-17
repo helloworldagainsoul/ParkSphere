@@ -1,0 +1,115 @@
+﻿@model NationalParkWebApp_JGD.Models.NationalPark
+
+@{
+    var title = Model.Id != 0 ? "Edit National Park" : "New National Park";
+    var saveUpdate = Model.Id != 0 ? "Update" : "Save";
+}
+
+<form method="post" enctype="multipart/form-data">
+    @if (Model.Id != 0)
+    {
+        <input type="hidden" asp-for="@Model.Id" />
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row border p-2 m-2">
+        <div class="col-10 border-bottom">
+            <h2 class="text-primary">@title</h2>
+        </div>
+        <div class="col-8">
+            <div class="Form-group row p-2 m-2">
+               <div class="col-4">
+                <label asp-for="Name"></label>
+            </div>
+            <div class="col-8">
+                <input type="text" class="form-control" asp-for="Name"/>
+                <span asp-asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group row p-2 m-2 ">
+            <div class="col-4">
+                <label asp-for="State"></label>
+            </div>
+            <div class="col-8">
+                    <input type="text" asp-for="State" class=" form-control" />
+                    <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+        </div>
+            <div class="form-group row p-2 m-2 ">
+                <div class="col-4">
+                    <label asp-for="Picture"></label>
+                </div>
+                <div class="col-8">
+                    <input type="file" asp-for="Picture" class="form-control" name="files" id="imageId" />
+                    @*<span asp-asp-validation-for="State" class="text-danger"></span>*@
+                </div>
+                </div>
+
+
+            @*include TIME*@
+            <div class="form-group row p-2 m-2 ">
+
+                @{
+                    var dateEst = "";
+                    if (Model.Id != 0)
+                    {
+                        dateEst = Model.Established.ToShortDateString();
+                    }
+                }
+
+                <div class="col-4">
+                    <label asp-for="Established"></label>
+                </div>
+                <div class="col-8">
+                    <input asp-for="Established" id="datePicker" class="form-control" />
+                    <span asp-asp-validation-for="Established" class="text-danger"></span>
+                </div>
+            </div>
+@*Submit button*@
+            <div class="form-group row p-2 m-2 ">
+                <div class="col-4 offset-4"> 
+                    <button type="submit" class="btn btn-info form-control">
+                     @saveUpdate
+                 </button>
+                </div>
+                <div class="col-4">
+                   <a asp-action="Index" class="btn btn-success form-control">
+                       Back To List 
+                   </a>
+                </div>
+            </div>
+    </div>
+    <div class="col-4">
+            @if (!string.IsNullOrEmpty(Model.Picture))
+            {
+                <img src="data:image/jpeg;base64,@Model.Picture"
+                     width="100%"
+                     class="park-image" />
+            }
+            else if (!string.IsNullOrEmpty(Model.PictureUrl))
+            {
+                <img src="@Model.PictureUrl"
+                     width="100%"
+                     class="park-image" />
+            }
+    </div>
+</form>
+@* <form method="post" enctype="multipart/form-data">
+    <!-- all your form code here -->
+</form>
+ *@
+@section Scripts {
+    
+        <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(function () {
+            $('#datePicker').datepicker({
+                changeMonth: true,
+                changeYear: true,
+                maxDate: 0
+            })
+        })
+    </script>
+}
+  

@@ -1,0 +1,76 @@
+﻿@model NationalParkWebApp_JGD.Models.BookingF
+
+@Model.UniqueBookingId
+@Model.BookingDate
+
+<link rel="stylesheet" href="~/css/booking.css" />
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4 booking-card">
+
+                <div class="card-body text-center p-5">
+
+                    <h1 class="text-success mb-4">
+                        🌿 Booking Successful
+                    </h1>
+
+                    <h4 class="mb-4 text-light">
+                        Your adventure awaits!
+                    </h4>
+
+                    <div class="success-box p-4 rounded-4">
+
+                        <h5>
+                            <strong>Booking ID:</strong>
+                            @Model.UniqueBookingId
+                        </h5>
+
+                        <h5>
+                            <strong>Park Id:</strong>
+                            @Model.NationalParkId
+                        </h5>
+
+                        <h5>
+                            <strong>Booking Date:</strong>
+                            @Model.BookingDate.ToShortDateString()
+                        </h5>
+
+                        <h5>
+                            <strong>Total Persons:</strong>
+                            @Model.TotalPersons
+                        </h5>
+
+                        <h5>
+                            <strong>Total Amount:</strong>
+                            ₹@Model.TotalAmount
+                        </h5>
+
+                        <h5>
+                            <strong>Time Slot:</strong>
+                            @Model.TimeSlot
+                        </h5>
+
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-success mt-4 px-5">
+
+                        🌲 Explore More Parks
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

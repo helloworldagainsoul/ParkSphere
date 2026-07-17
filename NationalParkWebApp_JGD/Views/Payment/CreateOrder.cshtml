@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Payment";
+}
+
+<link rel="stylesheet"
+      href="~/css/payment.css" />
+
+
+<style>
+
+    body {
+        background: linear-gradient( 135deg, #050505, #101010);
+    }
+
+    .payment-card {
+        background: rgba(17,17,17,0.95);
+        border-radius: 30px;
+        border: 2px solid #38ef7d;
+        box-shadow: 0 0 25px rgba(56,239,125,0.5);
+        padding: 50px;
+        text-align: center;
+        margin-top: 80px;
+        color: white;
+    }
+
+    .payment-title {
+        font-size: 42px;
+        font-weight: bold;
+        color: #9cff7d;
+        text-shadow: 0 0 15px #38ef7d;
+    }
+
+    .payment-subtitle {
+        color: #bdbdbd;
+        margin-top: 10px;
+        font-size: 18px;
+    }
+
+    .amount-box {
+        background: #161616;
+        border: 2px solid #38ef7d;
+        border-radius: 20px;
+        padding: 25px;
+        margin-top: 30px;
+        box-shadow: 0 0 20px rgba(56,239,125,0.3);
+    }
+
+    .amount-text {
+        font-size: 35px;
+        color: #7dffb3;
+        font-weight: bold;
+    }
+
+    .pay-btn {
+        margin-top: 35px;
+        width: 100%;
+        border: none;
+        border-radius: 18px;
+        padding: 18px;
+        font-size: 22px;
+        font-weight: bold;
+        background: linear-gradient( 135deg, #11998e, #38ef7d);
+        color: white;
+        transition: 0.3s;
+    }
+
+        .pay-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(56,239,125,0.6);
+        }
+
+</style>
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="payment-card">
+
+                <h1 class="payment-title">
+                    🌿 Complete Payment
+                </h1>
+
+                <p class="payment-subtitle">
+                    Secure your National Park booking
+                </p>
+
+                <div class="amount-box">
+
+                    <h4>
+                        Total Amount
+                    </h4>
+
+                    <div class="amount-text">
+
+                        ₹@ViewBag.Amount
+
+                    </div>
+
+                </div>
+
+                <button id="rzp-button1"
+                        class="pay-btn">
+
+                    💳 Pay With Razorpay
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+    var options = {
+
+        "key":
+            "@ViewBag.Key",
+
+        "amount":
+            "@(ViewBag.Amount * 100)",
+
+        "currency":
+            "INR",
+
+        "name":
+            "National Park Booking",
+
+        "description":
+            "Park Ticket Booking",
+
+        "order_id":
+            "@ViewBag.OrderId",
+
+        "image":
+            "https://cdn-icons-png.flaticon.com/512/427/427735.png",
+
+        handler: function (response) {
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "/Payment/PaymentSuccess";
+
+            }, 1000);
+        },
+
+        "theme": {
+            "color":
+                "#38ef7d"
+        }
+    };
+
+    var rzp1 =
+        new Razorpay(options);
+
+    document
+        .getElementById('rzp-button1')
+        .onclick = function (e) {
+
+        rzp1.open();
+
+        e.preventDefault();
+    };
+
+</script>

@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 80vh;">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4"
+         style="width: 420px;">
+
+        <div class="text-center mb-4">
+
+            <h1 class="fw-bold text-success">
+                🌿 National Park
+            </h1>
+
+            <h4 class="fw-semibold">
+                Welcome Back
+            </h4>
+
+            <p class="text-muted">
+                Login to continue your adventure
+            </p>
+
+        </div>
+        @*AuthController - Login POST method below line of code *@
+        <form asp-action="Login" method="post">
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">
+                    Username
+                </label>
+
+                <input type="text"
+                       name="Username"
+                       class="form-control rounded-3"
+                       placeholder="Enter username" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Password
+                </label>
+
+                <input type="password"
+                       name="Password"
+                       class="form-control rounded-3"
+                       placeholder="Enter password" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success w-100 rounded-3 fw-bold">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                Explore parks. Book trails. Enjoy nature 🌲
+            </small>
+        </div>
+
+    </div>
+
+</div>
